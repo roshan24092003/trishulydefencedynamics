@@ -6,6 +6,11 @@ export const company = {
   country: 'India',
   state: 'Uttarakhand',
   email: 'trishulyadefencedynamics@gmail.com',
+  // Company-domain mailboxes shown on the Contact, Home and About pages.
+  emails: [
+    { label: 'General enquiries', address: 'info@trishulyadefencedynamics.com' },
+    { label: 'HR and careers', address: 'hr@trishulyadefencedynamics.com' },
+  ],
   // Leave empty until verified. Empty fields are hidden on the site.
   address: '',
   cin: 'U72100UT2026PTC022507',

@@ -1,16 +1,15 @@
 ---
-import { Building2, Hash, ReceiptText, CalendarDays, MapPin, Mail } from '@lucide/astro';
+import { Building2, ReceiptText, CalendarDays, MapPin, Mail } from '@lucide/astro';
 import { company } from '../data/site';
 
 /* Rows with an empty value are hidden */
 const rows = [
   { label: 'Legal name', value: company.legalName, icon: Building2, wide: true },
-  { label: 'CIN', value: company.cin, icon: Hash },
-  { label: 'GSTIN', value: company.gstin, icon: ReceiptText },
+  { label: 'GSTIN', value: company.gstin, icon: ReceiptText, wide: true },
   { label: 'Founded', value: company.founded, icon: CalendarDays },
   { label: 'State of registration', value: `${company.state}, ${company.country}`, icon: MapPin },
   { label: 'Registered office', value: company.address, icon: MapPin, wide: true },
-  { label: 'Email', value: company.email, icon: Mail, wide: true, href: `mailto:${company.email}` },
+  ...company.emails.map((e) => ({ label: e.label, value: e.address, icon: Mail, wide: true, href: `mailto:${e.address}` })),
 ].filter((r) => r.value);
 ---
 <dl class="details">
@@ -24,8 +23,8 @@ const rows = [
 
 <style>
   .details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 0; }
-  .item { padding: 1rem 1.15rem; border: 1px solid var(--color-line); border-radius: 10px; background: linear-gradient(160deg, #1a1420, #100c12); transition: border-color .3s, box-shadow .3s, transform .3s; }
-  .item:hover { border-color: var(--color-cyan); box-shadow: 0 0 28px rgb(201 41 58 / .18); transform: translateY(-3px); }
+  .item { padding: 1rem 1.15rem; border: 1px solid var(--color-line); border-radius: 10px; background: linear-gradient(160deg, #152132, #0d141f); transition: border-color .3s, box-shadow .3s, transform .3s; }
+  .item:hover { border-color: var(--color-cyan); box-shadow: 0 0 28px rgb(76 195 255 / .16); transform: translateY(-3px); }
   .wide { grid-column: 1 / -1; }
   dt { display: flex; align-items: center; gap: .5rem; font-size: .95rem; color: var(--color-muted); }
   dt :global(svg) { color: var(--color-cyan); }

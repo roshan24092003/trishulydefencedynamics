@@ -2,14 +2,14 @@
 import { Mail, Phone, MapPin } from '@lucide/astro';
 import MainLayout from '../layouts/MainLayout.astro';
 import PageHero from '../components/PageHero.astro';
-import ContactForm from '../components/ContactForm.astro';
 import { company, phones } from '../data/site';
 ---
 <MainLayout title="Contact | Trishulya Defence Dynamics" description="Email or call Trishulya Defence Dynamics about procurement, partnerships, certification support, careers or media.">
   <PageHero title="Talk to the team." text="Tell us what you need to protect, monitor or connect. We reply to every serious enquiry." />
   <section class="band">
-    <div class="wrap grid items-start gap-10 lg:grid-cols-[1fr_1.4fr]">
-      <div class="space-y-4">
+    <div class="wrap">
+      <div class="mx-auto max-w-3xl space-y-4">
+        {company.emails.map((e) => <a class="card flex gap-4 p-5" href={`mailto:${e.address}`} data-card><Mail class="shrink-0 text-cyan" aria-hidden="true" /><span class="min-w-0"><span class="block text-muted">{e.label}</span><span class="break-words font-semibold">{e.address}</span></span></a>)}
         <a class="card flex gap-4 p-5" href={`mailto:${company.email}`} data-card><Mail class="shrink-0 text-cyan" aria-hidden="true" /><span class="min-w-0"><span class="block text-muted">Email</span><span class="break-words font-semibold">{company.email}</span></span></a>
         {phones.map((p) => <a class="card flex gap-4 p-5" href={`tel:${p.tel}`} data-card><Phone class="shrink-0 text-cyan" aria-hidden="true" /><span><span class="block text-muted">{p.name}, {p.role}</span><span class="font-semibold">{p.display}</span></span></a>)}
         {company.address && <div class="card flex gap-4 p-5"><MapPin class="shrink-0 text-cyan" aria-hidden="true" /><address class="not-italic">{company.address}</address></div>}
@@ -17,7 +17,6 @@ import { company, phones } from '../data/site';
           {[['Procurement and partnerships', 'Requirements, tenders, joint development and supplier registration.'], ['Careers', 'Engineers and operators who want to build systems that get used. Call HR to ask about openings.'], ['Media', 'Press questions and speaking requests.']].map(([t, d]) => <div class="border-t border-line py-4"><dt class="font-semibold">{t}</dt><dd class="text-muted">{d}</dd></div>)}
         </dl>
       </div>
-      <ContactForm />
     </div>
     {company.mapEmbedUrl && <div class="wrap mt-12"><iframe src={company.mapEmbedUrl} title="Office location" loading="lazy" class="h-96 w-full border-0"></iframe></div>}
   </section>
