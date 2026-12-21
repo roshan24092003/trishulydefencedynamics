@@ -10,7 +10,6 @@ import { company, phones } from '../data/site';
     <div class="wrap">
       <div class="mx-auto max-w-3xl space-y-4">
         {company.emails.map((e) => <a class="card flex gap-4 p-5" href={`mailto:${e.address}`} data-card><Mail class="shrink-0 text-cyan" aria-hidden="true" /><span class="min-w-0"><span class="block text-muted">{e.label}</span><span class="break-words font-semibold">{e.address}</span></span></a>)}
-        <a class="card flex gap-4 p-5" href={`mailto:${company.email}`} data-card><Mail class="shrink-0 text-cyan" aria-hidden="true" /><span class="min-w-0"><span class="block text-muted">Email</span><span class="break-words font-semibold">{company.email}</span></span></a>
         {phones.map((p) => <a class="card flex gap-4 p-5" href={`tel:${p.tel}`} data-card><Phone class="shrink-0 text-cyan" aria-hidden="true" /><span><span class="block text-muted">{p.name}, {p.role}</span><span class="font-semibold">{p.display}</span></span></a>)}
         {company.address && <div class="card flex gap-4 p-5"><MapPin class="shrink-0 text-cyan" aria-hidden="true" /><address class="not-italic">{company.address}</address></div>}
         <dl class="pt-4">
