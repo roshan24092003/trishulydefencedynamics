@@ -1,0 +1,40 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CapabilityCard from '../components/CapabilityCard.astro';
+import ApproachTimeline from '../components/ApproachTimeline.astro';
+import Standards from '../components/Standards.astro';
+import Stats from '../components/Stats.astro';
+import CompanyDetails from '../components/CompanyDetails.astro';
+import CTA from '../components/CTA.astro';
+import { focusAreas } from '../data/content';
+---
+<MainLayout title="Trishulya Defence Dynamics | Defence technology from India" description="Trishulya Defence Dynamics designs and builds defence technology, from first requirement to field delivery.">
+  <Hero />
+  <section class="band" aria-labelledby="cap-h">
+    <div class="wrap">
+      <SectionHead id="cap-h" label="Capabilities" title="Three focus areas, one engineering team." text="The trishul has three prongs working as one. So do our programmes: each focus area shares the same engineers, test standards and delivery team." />
+      <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{focusAreas.map((f) => <CapabilityCard {...f} />)}</div>
+    </div>
+  </section>
+  <section class="band border-t border-line" aria-labelledby="app-h">
+    <div class="wrap">
+      <SectionHead id="app-h" label="Our approach" title="How we work with you." text="Every programme follows the same four stages, so you always know what has been agreed and what comes next." />
+      <ApproachTimeline />
+    </div>
+  </section>
+  <section class="band border-t border-line" aria-labelledby="co-h">
+    <div class="wrap grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <SectionHead id="co-h" label="Company overview" title="An engineering company with a long-term mandate." text="Trishulya Defence Dynamics Private Limited builds defence products, software and engineering services in India. The name comes from the trishul, the trident: three prongs, one purpose." />
+        <div class="mt-8" data-reveal><CompanyDetails /></div>
+        <a class="btn btn-ghost mt-8" href="/about/#company">More about us</a>
+      </div>
+      <div class="figure" data-image><img src="/images/verification.svg" alt="Illustration of an electronic circuit board under verification" width="640" height="420" loading="lazy" /></div>
+    </div>
+  </section>
+  <Stats />
+  <Standards />
+  <CTA />
+</MainLayout>

@@ -1,0 +1,20 @@
+---
+import { Check } from '@lucide/astro';
+import SectionHead from './SectionHead.astro';
+import { standards } from '../data/content';
+---
+<section class="band bg-panel" aria-labelledby="std-h">
+  <div class="wrap">
+    <SectionHead id="std-h" label="Standards we support" title="Independent verification and validation for airborne systems." text="We provide IV&V and certification support to DO-178C for airborne software and DO-254 for airborne electronic hardware, so your evidence is complete and ready for review by the airworthiness authority." />
+    <div class="mt-12 grid gap-6 lg:grid-cols-2">
+      {standards.map((s) => (
+        <article class="card p-7" data-card>
+          <h3 class="h3">{s.code} for {s.subject}</h3>
+          <p class="mt-2 text-muted">{s.what}</p>
+          <ul class="mt-6">{s.items.map((t) => <li class="flex gap-3 border-t border-line py-3"><Check size={18} class="mt-1 shrink-0 text-cyan" aria-hidden="true" />{t}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+    <p class="mt-8 max-w-[68ch] text-muted" data-reveal>Our IV&amp;V engineers work independently of the development team, as the standards require for many objectives at the higher design assurance levels.</p>
+  </div>
+</section>

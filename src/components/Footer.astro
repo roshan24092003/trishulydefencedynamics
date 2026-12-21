@@ -1,0 +1,19 @@
+---
+import { nav, company } from '../data/site';
+---
+<footer class="border-t border-line bg-night">
+  <div class="wrap grid gap-10 py-14 lg:grid-cols-[1.4fr_1fr_1.4fr]">
+    <div>
+      <img src="/images/logo-full.webp" alt={company.name} width="740" height="246" loading="lazy" class="w-60" />
+      <p class="mt-4 text-muted">{company.tagline}</p>
+    </div>
+    <nav aria-label="Footer"><ul class="grid gap-2">{nav.map((n) => <li><a class="nav-link" href={n.href}>{n.label}</a></li>)}</ul></nav>
+    <div class="text-muted">
+      <a class="nav-link break-all" href={`mailto:${company.email}`}>{company.email}</a>
+      {company.address && <p class="mt-3">{company.address}</p>}
+      <p class="mt-3">Registered in {company.state}, {company.country}</p>
+      <p class="mt-3 text-sm">CIN: {company.cin}<br />GSTIN: {company.gstin}</p>
+    </div>
+  </div>
+  <p class="wrap border-t border-line py-5 text-sm text-muted">&copy; {new Date().getFullYear()} {company.legalName}. All rights reserved.</p>
+</footer>

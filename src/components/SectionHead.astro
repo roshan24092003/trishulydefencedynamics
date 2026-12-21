@@ -1,0 +1,9 @@
+---
+interface Props { label?: string; title: string; text?: string; id?: string }
+const { label, title, text, id } = Astro.props;
+---
+<div data-reveal>
+  {label && <p class="kicker">{label}</p>}
+  <h2 id={id} class="h2">{title}</h2>
+  {text && <p class="lede">{text}</p>}
+</div>

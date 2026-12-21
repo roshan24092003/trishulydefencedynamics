@@ -1,0 +1,34 @@
+---
+import { Info } from '@lucide/astro';
+import { company } from '../data/site';
+const live = company.formEndpoint !== '';
+---
+<form id="enquiry" class="card p-6 sm:p-9" method="post" action={live ? company.formEndpoint : `mailto:${company.email}`} enctype={live ? undefined : 'text/plain'} data-mail={live ? undefined : company.email}>
+  <h2 class="h3">Send an enquiry</h2>
+  {!live && (
+    <p class="notice"><Info size={18} class="mt-1 shrink-0" aria-hidden="true" /><span>Online submission is not connected yet: it needs an email service or backend. This form only prepares a draft in your own email app. Nothing is sent until you send that email.</span></p>
+  )}
+  <div class="mt-6 grid gap-5 sm:grid-cols-2">
+    <label>Name<input name="name" autocomplete="name" required /></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required /></label>
+    <label>Organisation<input name="organisation" autocomplete="organization" /></label>
+    <label>Enquiry type<select name="type"><option>Procurement and partnerships</option><option>IV&amp;V and certification</option><option>Careers</option><option>Media</option></select></label>
+    <label class="sm:col-span-2">Message<textarea name="message" rows="6" required></textarea></label>
+  </div>
+  <p class="mt-4 text-sm text-muted">Please do not include classified or sensitive information.</p>
+  <button class="btn btn-primary mt-6 w-full sm:w-auto" type="submit">{live ? 'Send enquiry' : 'Open as email draft'}</button>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#enquiry');
+  const to = form?.dataset.mail;
+  if (form && to) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(form);
+      const v = (k: string) => String(d.get(k) ?? '');
+      const body = `${v('message')}\n\nName: ${v('name')}\nEmail: ${v('email')}\nOrganisation: ${v('organisation')}`;
+      location.href = `mailto:${to}?subject=${encodeURIComponent('Enquiry: ' + v('type'))}&body=${encodeURIComponent(body)}`;
+    });
+  }
+</script>

@@ -1,0 +1,24 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ApproachTimeline from '../components/ApproachTimeline.astro';
+import Standards from '../components/Standards.astro';
+import FlowSections from '../components/FlowSections.astro';
+import CTA from '../components/CTA.astro';
+
+const areas = [
+  { title: 'Defence software', image: '/images/network.svg', alt: 'Illustration of a linked network', text: 'Command and control tools, mission planning, data fusion and secure messaging that run on rugged field devices or in the control room.' },
+  { title: 'Systems and electronic design', image: '/images/verification.svg', alt: 'Illustration of a circuit board', text: 'Mechanical, electronic and systems design, rapid prototyping, and test and qualification support against military standards.' },
+  { title: 'Sensor processing', image: '/images/radar.svg', alt: 'Illustration of a radar display', text: 'Sensor payloads and processing software that turn raw data into clear situational awareness.' },
+];
+---
+<MainLayout title="Technology and Innovation | Trishulya Defence Dynamics" description="Engineering areas, development approach and DO-178C / DO-254 verification support at Trishulya Defence Dynamics.">
+  <PageHero title="Engineering you can test, then trust." text="Working prototypes early, trials in realistic conditions, and independent verification where airborne standards call for it." />
+  <FlowSections items={areas} />
+  <section class="band border-t border-line">
+    <div class="wrap"><SectionHead title="How we develop" text="Working hardware and software in weeks, so you can test ideas instead of reading about them." /><ApproachTimeline /></div>
+  </section>
+  <Standards />
+  <CTA />
+</MainLayout>

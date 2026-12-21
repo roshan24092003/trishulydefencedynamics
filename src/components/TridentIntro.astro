@@ -1,0 +1,12 @@
+---
+import Mark from './Mark.astro';
+import { company } from '../data/site';
+---
+<div id="intro" aria-hidden="true">
+  <div class="tech-grid"></div>
+  <div class="intro-body">
+    <Mark id="intro" class="intro-mark" />
+    <p class="intro-name">{company.name}</p>
+    <p class="intro-tag">{company.tagline}</p>
+  </div>
+</div>

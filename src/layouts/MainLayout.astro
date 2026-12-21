@@ -1,0 +1,59 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/source-sans-3';
+import '../styles/global.css';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import TridentIntro from '../components/TridentIntro.astro';
+import Particles from '../components/Particles.astro';
+import { company } from '../data/site';
+
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/images/og.png', Astro.site);
+const org = { '@context': 'https://schema.org', '@type': 'Organization', name: company.legalName, url: Astro.site?.href, email: company.email };
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+<link rel="icon" href="/icons/favicon.svg?v=2" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=2" />
+    <meta name="theme-color" content="#0a0f17" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+    <script is:inline>
+      // Decide before first paint whether to play the intro (once per browser session).
+      (function () {
+        var d = document.documentElement, seen = false;
+        d.classList.add('js');
+        try { seen = sessionStorage.getItem('tdd-intro') === '1'; } catch (e) {}
+        if (!seen && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          d.classList.add('intro');
+          // Failsafe: never trap the visitor if the animation script does not load.
+          window.__introFailsafe = setTimeout(function () { d.classList.remove('intro'); }, 4500);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main" class="skip">Skip to content</a>
+    <TridentIntro />
+    <Particles />
+    <Navbar />
+    <main id="main"><slot /></main>
+    <Footer />
+    <script>import '../scripts/animations';</script>
+  </body>
+</html>

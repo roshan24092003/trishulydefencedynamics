@@ -1,0 +1,58 @@
+---
+import { Crosshair, Layers, Route, ShieldCheck } from '@lucide/astro';
+import { focusAreas, approach, standards, offerings } from '../data/content';
+
+/* Publish only figures the company can prove.
+   To use your own, replace a line, e.g. { value: 25, suffix: '+', label: 'Team members', icon: Layers } */
+const stats = [
+  { value: focusAreas.length, suffix: '', label: 'Focus areas', icon: Crosshair },
+  { value: offerings.length, suffix: '', label: 'Areas of offering', icon: Layers },
+  { value: approach.length, suffix: '', label: 'Programme stages', icon: Route },
+  { value: standards.length, suffix: '', label: 'Airborne standards supported', icon: ShieldCheck },
+];
+---
+<section class="band bg-panel" aria-label="At a glance">
+  <div class="wrap">
+    <ul class="row">
+      {stats.map(({ value, suffix, label, icon: Icon }) => (
+        <li class="stat">
+          <Icon size={30} stroke-width={1.5} class="icon" aria-hidden="true" />
+          <span class="num"><span data-count={value}>{value}</span>{suffix}</span>
+          <span class="label">{label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Plain CSS so the row layout never depends on utility classes */
+  .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 800px) { .row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; } }
+  .stat { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: .9rem; padding: 2.25rem 1rem; text-align: center; border: 1px solid var(--color-line); border-radius: 14px; background: linear-gradient(165deg, #1f1520, #141018); transition: transform .3s, border-color .3s, box-shadow .3s; }
+  .stat::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, transparent, var(--color-cyan), transparent); transform: scaleX(.4); transition: transform .35s; }
+  .stat:hover { transform: translateY(-8px); border-color: var(--color-cyan); box-shadow: 0 18px 40px rgb(0 0 0 / .4), 0 0 32px rgb(201 41 58 / .22); }
+  .stat:hover::before { transform: scaleX(1); }
+  .icon { color: var(--color-silver); }
+  .num { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.75rem, 5vw, 4.25rem); line-height: 1; color: var(--color-cyan); font-variant-numeric: tabular-nums; }
+  .label { font-size: 1.1rem; line-height: 1.35; font-weight: 600; color: var(--color-silver); }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+      const end = Number(el.dataset.count);
+      const n = { v: 0 };
+      el.textContent = '0';
+      gsap.to(n, {
+        v: end, duration: 1.5, ease: 'power2.out',
+        onUpdate: () => { el.textContent = String(Math.round(n.v)); },
+        scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+      });
+    });
+  }
+</script>

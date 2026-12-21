@@ -1,0 +1,14 @@
+---
+import { viewBox, paths } from '../data/mark';
+interface Props { id: string; class?: string }
+const { id, class: cls } = Astro.props;
+---
+<svg viewBox={viewBox} class:list={['mark', cls]} aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={`${id}-red`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9293a"/><stop offset="1" stop-color="#8f1522"/></linearGradient>
+    <linearGradient id={`${id}-deep`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a1c2c"/><stop offset="1" stop-color="#5c0f1c"/></linearGradient>
+  </defs>
+  <path class="m-part m-bar" pathLength="1" d={paths.bar} fill={`url(#${id}-deep)`} stroke="#ff6b78"/>
+  <path class="m-part m-trident" pathLength="1" d={paths.trident} fill={`url(#${id}-red)`} stroke="#ff6b78"/>
+  <path class="m-part m-curve" pathLength="1" d={paths.curve} fill={`url(#${id}-deep)`} stroke="#ff6b78"/>
+</svg>

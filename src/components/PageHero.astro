@@ -1,0 +1,11 @@
+---
+interface Props { title: string; text: string }
+const { title, text } = Astro.props;
+---
+<section class="page-hero">
+  <div class="tech-grid drift"></div>
+  <div class="wrap relative">
+    <h1 class="h1 max-w-[18ch]" data-hero>{title}</h1>
+    <p class="lede" data-hero>{text}</p>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+---
+import { Menu, X } from '@lucide/astro';
+import { nav, company } from '../data/site';
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<header id="header" class="site-header">
+  <div class="wrap flex h-20 items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-3 no-underline" aria-label={`${company.name}, home`}>
+      <img src="/images/logo-mark.webp" alt="" width="52" height="41" />
+      <span class="font-display text-sm font-bold uppercase leading-tight tracking-wider text-[var(--color-cyan)]">Trishulya<br /><span class="text-silver">Defence Dynamics</span></span>
+    </a>
+    <button id="menu-btn" class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <Menu class="i-open" aria-hidden="true" /><X class="i-close" aria-hidden="true" /><span class="sr-only">Menu</span>
+    </button>
+    <nav id="menu" aria-label="Main">
+      <ul>
+        {nav.map((n) => <li><a class="nav-link" href={n.href} aria-current={here === n.href ? 'page' : undefined}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>

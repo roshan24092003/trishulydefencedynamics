@@ -1,0 +1,135 @@
+---
+import { approach } from '../data/content';
+---
+<div class="flow">
+  <svg class="track" aria-hidden="true">
+    <path class="dash" />
+    <path class="trail" />
+    <g class="ball"><circle r="18" class="halo" /><circle r="9" class="core" /></g>
+  </svg>
+  <ol>
+    {approach.map((s, i) => (
+      <li>
+        <span class="dot" aria-hidden="true">{i + 1}</span>
+        <div class="box">
+          <h3 class="h3">{s.title}</h3>
+          <p>{s.text}</p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .flow { position: relative; margin-top: 3.5rem; }
+  .track { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; display: none; }
+  .dash { fill: none; stroke: #3d5574; stroke-width: 2; stroke-dasharray: 8 9; }
+  .trail { fill: none; stroke: var(--color-cyan); stroke-width: 3; stroke-linecap: round; }
+  .halo { fill: var(--color-cyan); opacity: .25; }
+  .core { fill: var(--color-cyan); filter: drop-shadow(0 0 8px var(--color-cyan)); }
+
+  ol { display: grid; gap: 2.5rem; }
+  li { position: relative; padding-left: 4rem; perspective: 900px; }
+  .dot { position: absolute; left: 0; top: 50%; z-index: 1; width: 2.75rem; height: 2.75rem; margin-top: -1.375rem; display: grid; place-items: center; border: 2px solid var(--color-cyan); border-radius: 50%; background: var(--color-night); color: var(--color-cyan); font-family: var(--font-display); font-weight: 700; transition: background-color .25s, color .25s, box-shadow .25s, transform .25s; }
+  .box { padding: 1.6rem 1.75rem; border: 1px solid var(--color-line); border-radius: 8px; background: linear-gradient(160deg, #1a1420, #100c12); }
+  .box p { margin-top: .6rem; color: var(--color-muted); }
+
+  /* Animated state: added by the script only, so content stays readable without it */
+  .is-live .track { display: block; }
+  .is-live .box { opacity: .4; transform: rotateY(var(--tilt, -16deg)) rotateX(8deg) translateZ(-60px) scale(.96); transition: transform .45s cubic-bezier(.2, .9, .3, 1.25), opacity .3s, border-color .3s, box-shadow .3s; }
+  .is-live li.on .box { opacity: 1; transform: none; border-color: var(--color-cyan); box-shadow: 0 24px 50px rgb(0 0 0 / .5), 0 0 36px rgb(201 41 58 / .22); }
+  .is-live li.now .box { transform: translateY(-6px) translateZ(35px); box-shadow: 0 30px 60px rgb(0 0 0 / .6), 0 0 48px rgb(201 41 58 / .4); }
+  .is-live li.on .dot { background: var(--color-cyan); color: var(--color-night); box-shadow: 0 0 22px var(--color-cyan); }
+  .is-live li.now .dot { transform: scale(1.18); }
+
+  @media (min-width: 900px) {
+    ol { gap: 3rem; }
+    li { width: 40%; padding: 0; }
+    li:nth-child(even) { margin-left: auto; }
+    li:nth-child(odd) .dot { left: auto; right: -4.5rem; }
+    li:nth-child(even) .dot { left: -4.5rem; }
+    li:nth-child(even) { --tilt: 16deg; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('.flow').forEach((flow) => {
+    if (reduced) return;
+    const svg = flow.querySelector<SVGSVGElement>('.track')!;
+    const dash = svg.querySelector<SVGPathElement>('.dash')!;
+    const trail = svg.querySelector<SVGPathElement>('.trail')!;
+    const ball = svg.querySelector<SVGGElement>('.ball')!;
+    const items = [...flow.querySelectorAll('li')];
+    let points: { x: number; y: number }[] = [];
+    let total = 0;
+    const state = { y: 0 };
+    flow.classList.add('is-live');
+
+    // The path is monotonic in y, so find the length that matches a given height.
+    const lengthAt = (y: number) => {
+      let lo = 0, hi = total;
+      for (let i = 0; i < 18; i++) {
+        const mid = (lo + hi) / 2;
+        if (dash.getPointAtLength(mid).y < y) lo = mid; else hi = mid;
+      }
+      return lo;
+    };
+
+    const render = () => {
+      const len = lengthAt(state.y);
+      const p = dash.getPointAtLength(len);
+      ball.setAttribute('transform', `translate(${p.x} ${p.y})`);
+      trail.style.strokeDasharray = `${len} ${total}`;
+      let current = -1;
+      points.forEach((pt, i) => { if (state.y >= pt.y - 4) current = i; });
+      items.forEach((li, i) => {
+        li.classList.toggle('on', i <= current);
+        li.classList.toggle('now', i === current);
+      });
+    };
+
+    // Draw a smooth curve through the centre of every numbered circle.
+    const build = () => {
+      points = items.map((li) => {
+        const dot = li.querySelector<HTMLElement>('.dot')!;
+        return { x: li.offsetLeft + dot.offsetLeft + dot.offsetWidth / 2, y: li.offsetTop + li.offsetHeight / 2 };
+      });
+      let prev = { x: points[0].x, y: 0 };
+      let d = `M${prev.x} ${prev.y}`;
+      for (const p of points) {
+        const mid = (prev.y + p.y) / 2;
+        d += ` C${prev.x} ${mid} ${p.x} ${mid} ${p.x} ${p.y}`;
+        prev = p;
+      }
+      dash.setAttribute('d', d);
+      trail.setAttribute('d', d);
+      total = dash.getTotalLength();
+    };
+
+    // offsetTop is measured from .flow because it is the positioned parent.
+    build();
+    const move = gsap.quickTo(state, 'y', { duration: 0.35, ease: 'power3.out', onUpdate: render });
+    const follow = () => {
+      const last = points[points.length - 1].y;
+      const top = flow.getBoundingClientRect().top;
+      // The ball tracks a line 65% down the screen, and finishes even at the page end.
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      move(atEnd ? last : gsap.utils.clamp(0, last, innerHeight * 0.65 - top));
+    };
+
+    ScrollTrigger.create({
+      trigger: flow, start: 'top bottom', end: 'bottom top',
+      onUpdate: follow,
+      onRefresh: () => { build(); render(); follow(); },
+    });
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
+    render();
+    follow();
+  });
+</script>
