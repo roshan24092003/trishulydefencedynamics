@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // Set your real domain here (or with the SITE_URL environment variable) before deploying.
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://www.example.com',
+site: 'https://trishulyadefencedynamics.com',
   integrations: [sitemap()],
   // Load a page in the background as soon as the visitor points at its link
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
