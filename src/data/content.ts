@@ -13,7 +13,7 @@ export const offerings = [
   { title: 'Defence products', icon: Package, text: 'Field-ready hardware such as unmanned platforms, sensor payloads and rugged communication units, built to be tested hard and repaired easily.' },
   { title: 'Defence software', icon: Code, text: 'Command and control tools, mission planning, data fusion and secure messaging that run on rugged field devices or in the control room.' },
   { title: 'Design and engineering services', icon: DraftingCompass, text: 'Mechanical, electronic and systems design, rapid prototyping, and test and qualification support against military standards.' },
-  { title: 'IV&V and certification', icon: ShieldCheck, text: 'Independent verification and validation to DO-178C for airborne software and DO-254 for airborne electronic hardware.' },
+  { title: 'IV&V and certification', icon: ShieldCheck, text: 'Independent verification and validation to DO-178 for airborne software and DO-254 for airborne electronic hardware.' },
   { title: 'Integration and support', icon: Wrench, text: 'We fit new systems into your existing equipment and networks, then provide spares, maintenance, upgrades and operator training for the full service life.' },
   { title: 'Operator-first design', icon: UserCog, text: 'Simple controls, clear displays and procedures that a trained crew can follow under pressure, designed with the people who will use them.' },
 ];
@@ -26,7 +26,7 @@ export const approach = [
 ];
 
 export const standards = [
-  { code: 'DO-178C', subject: 'software', what: 'Software considerations in airborne systems and equipment certification.', items: [
+  { code: 'DO-178', subject: 'software', what: 'Software considerations in airborne systems and equipment certification.', items: [
     'Review of plans and standards, including the Plan for Software Aspects of Certification',
     'Requirements, design and code reviews with full traceability',
     'Independent test review and execution, with structural coverage analysis',
